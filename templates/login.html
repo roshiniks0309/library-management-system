@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Login</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+        }
+        .login-box{
+            width:420px;
+            background:rgba(255,255,255,0.14);
+            backdrop-filter:blur(14px);
+            padding:40px;
+            border-radius:20px;
+            color:white;
+            box-shadow:0 10px 35px rgba(0,0,0,0.35);
+        }
+        h1{text-align:center;font-size:34px;margin-bottom:10px;}
+        p{text-align:center;color:#dbeafe;margin-bottom:30px;}
+        input{
+            width:100%;
+            padding:15px;
+            margin-bottom:18px;
+            border:none;
+            border-radius:10px;
+            outline:none;
+            font-size:15px;
+        }
+        button{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:10px;
+            background:#2563eb;
+            color:white;
+            font-weight:bold;
+            font-size:17px;
+            cursor:pointer;
+        }
+        button:hover{background:#1d4ed8;}
+        .error{
+            background:#dc2626;
+            padding:10px;
+            border-radius:8px;
+            margin-bottom:15px;
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h1>Library Login</h1>
+    <p>Digital Book Management System</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Enter Username" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+</body>
+</html>
